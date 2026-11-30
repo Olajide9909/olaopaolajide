@@ -25,7 +25,7 @@
   }
   window.showTab = showTab;
   document.querySelectorAll('.win-tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  if (!window.__lenis) document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showTab(a.dataset.tab); (small ? document.getElementById(a.dataset.tab) : $('#desk')).scrollIntoView({ behavior: 'smooth' }); }));
+  if (!window.__lenis) document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showTab(a.dataset.tab); $('#desk').scrollIntoView({ behavior: 'smooth' }); }));
 
   // Menu button (phones)
   const mb = $('#menubtn');
@@ -46,7 +46,8 @@
     const thumbs = f.items.filter(x => x.type !== 'link').slice(0, 3).map(x =>
       `<span style="background-image:url('${x.type === 'video' ? `https://i.ytimg.com/vi/${x.id}/mqdefault.jpg` : x.poster || x.thumb || x.src}')"></span>`).join('');
     el.innerHTML = `<div class="f-tab"><span>${String(i + 1).padStart(2, '0')}</span></div><div class="f-papers">${thumbs || '<span></span><span></span>'}</div>
-      <div class="f-front"><small>${f.tag}</small><strong>${f.title}</strong><em>${f.items.length} item${f.items.length > 1 ? 's' : ''} <b>↘</b></em></div>`;
+      <div class="f-front"><small>${f.tag}</small><strong>${f.title}</strong><em><span class="f-open">Open <b>→</b></span>${f.items.length} item${f.items.length > 1 ? 's' : ''}</em></div>`;
+    el.setAttribute('aria-label', `Open ${f.title} folder, ${f.items.length} items`);
     el.addEventListener('click', () => openFolder(f));
     fwrap.appendChild(el);
   });

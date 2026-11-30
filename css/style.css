@@ -386,3 +386,40 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-wid
 @media (min-width:900px){.h3-note{left:calc(50% - var(--d) * .78);top:12%}}
 /* photo wider than the disc so both jacket edges are trimmed by the circle, not the photo's own flat edge */
 .h3-pop img{width:116%;bottom:calc(var(--d) * -.15)}
+
+/* ===== 2026-11-30: clearer back-to-top, clickable folders, shorter phone page ===== */
+.totop{border-radius:50%;width:50px;height:50px;background:var(--acc);border:2px solid rgba(255,255,255,.9);color:#fff;font-weight:700;font-size:1.2rem;
+  box-shadow:0 10px 26px -6px rgba(255,122,26,.75),0 0 0 6px rgba(255,122,26,.18)}
+.totop:hover{background:#fff;color:var(--acc);border-color:#fff}
+
+.tap-hint{color:var(--acc);font-weight:600}
+.f-front em{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.f-open{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:var(--acc);color:#fff;font:600 .78rem 'Inter',sans-serif;
+  box-shadow:0 6px 16px -6px rgba(255,122,26,.8);transition:.25s}
+.f-open b{color:#fff!important;transition:transform .25s}
+.folder:hover .f-open,.folder:focus-visible .f-open{background:#fff;color:#111}.folder:hover .f-open b,.folder:focus-visible .f-open b{color:#111!important;transform:translateX(3px)}
+.folder:hover::before{border-color:rgba(255,122,26,.55)}
+.folder:active{transform:scale(.97)}
+.folder:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:14px}
+
+@media (max-width:760px){
+  /* one section at a time: tabs come back on phones, as a sticky swipeable strip */
+  .win-bar{display:flex;position:sticky;top:58px;z-index:5;margin:0 -16px 14px;padding:8px 16px;background:rgba(10,10,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .win-tabs button{font:600 .8rem 'Inter',sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+  .win-tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .pane{display:none}.pane.on{display:block;padding:6px 0 12px;border-top:0}
+  .pane .about .photo{display:none}
+  /* swipe rows instead of long stacks */
+  .reviews,.repos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
+  .reviews::-webkit-scrollbar,.repos::-webkit-scrollbar{display:none}
+  .rev,.repo{flex:0 0 82%;scroll-snap-align:center}
+  .results{grid-template-columns:1fr 1fr}
+  /* What I do: two per row, shorter */
+  .services{padding:50px 0 10px}
+  .svc-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .svc{padding:16px 12px}.svc svg{width:24px;height:24px;margin-bottom:8px}.svc h3{font-size:.88rem;margin-bottom:4px}.svc p{font-size:.74rem;line-height:1.45}
+  .work{padding-top:30px}
+  .totop{bottom:20px;right:14px}
+}
+.swipe-hint{display:none}
+@media (max-width:760px){.swipe-hint{display:block;font-size:.75rem;color:var(--mute);margin:-4px 0 10px}}@media (max-width:760px){#desk{scroll-margin-top:62px}}
