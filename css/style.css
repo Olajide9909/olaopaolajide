@@ -384,3 +384,5 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-wid
 @media (min-width:900px){.chip{transform:rotateY(var(--a)) translateZ(calc(var(--d) * .68))}}
 .h3-bar{margin-top:4px}@media (max-width:899px){.chip{transform:rotateY(var(--a)) translateZ(calc(var(--d) * .5))}.chip-in{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:.76rem}}
 @media (min-width:900px){.h3-note{left:calc(50% - var(--d) * .78);top:12%}}
+/* photo wider than the disc so both jacket edges are trimmed by the circle, not the photo's own flat edge */
+.h3-pop img{width:116%;bottom:calc(var(--d) * -.15)}
