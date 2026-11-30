@@ -297,3 +297,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-wid
   .pane,.pane.on{display:block;animation:none;padding:44px 0 12px;border-top:1px solid var(--line);scroll-margin-top:64px}
   .pane:first-child{border-top:0;padding-top:8px}
 }
+.reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rev{display:flex;flex-direction:column;gap:12px;margin:0;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.rev blockquote{margin:0;color:#e4e4e8;font-size:.95rem;line-height:1.55}
+.rev blockquote::before{content:"\201C";display:block;font:700 2rem/1 'Inter Tight';color:var(--acc);margin-bottom:4px}
+.rev figcaption{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.rev figcaption b{font-weight:600}
+.rev figcaption span{color:var(--mute);font-size:.8rem}
+.rev a{font:500 .72rem 'JetBrains Mono',monospace;color:var(--mute);text-decoration:none}
+.rev a:hover{color:var(--acc)}
+.rev audio{width:100%;height:36px}
