@@ -423,3 +423,30 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-wid
 }
 .swipe-hint{display:none}
 @media (max-width:760px){.swipe-hint{display:block;font-size:.75rem;color:var(--mute);margin:-4px 0 10px}}@media (max-width:760px){#desk{scroll-margin-top:62px}}
+
+/* ===== Section tabs: stand out + sideways arrows (2026-11-30) ===== */
+.tabs-wrap{position:relative;display:flex;align-items:center;flex:1;min-width:0}
+.tabs-wrap .win-tabs{flex:1;min-width:0;scroll-behavior:smooth;-webkit-mask-image:none;mask-image:none}
+.win-tabs button{color:#d6d6db;background:#1f1f23;border:1px solid rgba(255,255,255,.16)}
+.win-tabs button:hover{color:#fff;border-color:rgba(255,122,26,.6)}
+.win-tabs button.on{color:#fff;background:var(--acc);border-color:var(--acc);box-shadow:0 6px 18px -6px rgba(255,122,26,.7)}
+.tab-arrow{position:absolute;top:50%;z-index:3;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:2px solid #fff;background:var(--acc);color:#fff;
+  font:700 1.35rem/1 Inter,sans-serif;display:grid;place-items:center;padding:0 0 3px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  box-shadow:0 6px 16px -4px rgba(0,0,0,.8)}
+.tab-arrow.prev{left:-4px}.tab-arrow.next{right:-4px}
+.tab-arrow.show{opacity:1;pointer-events:auto}
+.tab-arrow:active{transform:scale(.9)}
+/* fade the hidden side so the row clearly continues */
+.tabs-wrap.scrollable::before,.tabs-wrap.scrollable::after{content:"";position:absolute;top:0;bottom:0;width:46px;z-index:2;pointer-events:none;transition:opacity .25s}
+.tabs-wrap.scrollable::before{left:0;background:linear-gradient(90deg,#161619,transparent)}
+.tabs-wrap.scrollable::after{right:0;background:linear-gradient(270deg,#161619,transparent)}
+.tabs-wrap.scrollable:not(:has(.prev.show))::before{opacity:0}
+.tabs-wrap.scrollable:not(:has(.next.show))::after{opacity:0}
+.tabs-wrap.scrollable .win-tabs{padding:0 30px}
+@media (max-width:760px){
+  .win-bar{padding:10px 12px}
+  .win-tabs button{font:600 .82rem 'Inter',sans-serif;padding:9px 15px}
+  .tabs-wrap.scrollable::before{background:linear-gradient(90deg,rgba(10,10,11,.95),transparent)}
+  .tabs-wrap.scrollable::after{background:linear-gradient(270deg,rgba(10,10,11,.95),transparent)}
+  .tab-arrow.prev{left:-2px}.tab-arrow.next{right:-2px}
+}
