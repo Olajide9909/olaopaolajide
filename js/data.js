@@ -10,7 +10,7 @@ const vid = (n, cap, wide) => ({ type: wide ? 'mp4' : 'reel', src: `assets/video
 const cert = (f, cap) => ({ type: 'image', src: `assets/img/certs/${f}.jpg`, cap });
 
 window.PORTFOLIO = {
-  roles: ['Social Media Manager', 'Web & AI Builder', 'Automation Engineer', 'Project Manager', 'Digital Skills Trainer', 'Video Creator'],
+  roles: ['Social Media Manager', 'Web & AI Builder', 'Automation Engineer', 'Project Manager', 'Digital Skills Trainer', 'Video Editor'],
   folders: [
     {
       key: 'proof', title: 'Strategy, Reports & Proof', tag: 'Audits · plans · results', color: '#ffd166',
@@ -114,15 +114,18 @@ window.PORTFOLIO = {
       ]
     },
     {
-      key: 'video', title: 'Video & Creative', tag: 'Reels · design · livestream', color: '#ffc23d',
-      desc: '50+ short-form videos (Premiere Pro, CapCut), 100+ graphics, AI video with Google Flow, Seedance and Higgsfield, and livestreams of major church events with OBS.',
+      key: 'video', title: 'Video Editing & Creative', tag: 'Documentary · promos · reels · AI video', color: '#ffc23d',
+      desc: 'Narrated documentaries, trailers, promos, event highlights and 50+ short-form reels (Premiere Pro, CapCut), 100+ graphics, AI video with Google Flow, Seedance and Higgsfield, and livestreams of major church events with OBS.',
       items: [
+        vid('building-falls-doc-preview', 'CitiBIM: Before Another Building Falls, documentary (first 60 s)', true),
         vid('making-of-a-prophet-trailer', 'The Making of a Prophet: AI trailer', true),
         vid('robovolt-launch-preview', 'Robovolt launch video (first 45 s)', true),
         vid('skinpop-ai-ad', 'Skinpop Matcha Glow: AI ad sample'),
         vid('sermon-fake-proves-original', 'Seraph Media: sermon clip'),
         vid('sermon-challenge-is-life', 'Seraph Media: sermon clip'),
         vid('sermon-how-do-you-hear-god', 'Seraph Media: sermon clip'),
+        vid('building-collapse-promo', 'CitiBIM: building collapse AI promo'),
+        vid('november-recap', 'CitiBIM: November event recap'),
         vid('citibim-x-launch', 'CitiBIM: X launch reel'),
         vid('citibim-office-vr-demo', 'CitiBIM: office VR demo reel'),
         vid('citibim-bootcamp-recap', 'CitiBIM: bootcamp recap'),
@@ -134,6 +137,7 @@ window.PORTFOLIO = {
         reel('masterclass-highlight', 'CitiBIM: masterclass highlight'),
         reel('citibim-labubu-trend', 'CitiBIM: trend remake'),
         reel('citibim-trend-remake', 'CitiBIM: trend remake'),
+        drive('1px0v39Sp2dwFrAVPjvWSlZERDriLH9Hk', 'Video editing samples: 10 picks (documentary, trailer, promo, events, reels)'),
         drive('1V_fF2N4-JDZfAPaFjAkzT41DcAyGeZ-W', 'All videos & reels (CitiBIM, Seraph Media, Skinpop and more)'),
         link('https://www.tiktok.com/@seraphmediasm/video/7433759616737021189', 'TikTok: Seraphmedia reel 1'),
         link('https://www.tiktok.com/@seraphmediasm/video/7433477531333840134', 'TikTok: Seraphmedia reel 2'),
