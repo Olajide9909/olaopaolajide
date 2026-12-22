@@ -211,3 +211,18 @@ window.PORTFOLIO.github = [
   { name: 'spiritlife-web-app', desc: 'Engaged Singles attendance tracker for Spirit Life church.', stack: ['Vite', 'Tailwind'], live: 'https://spiritlife-engaged-singles.vercel.app', private: true },
   { name: 'adedayo-portfolio', desc: '3D portfolio for a video editor and cinematographer.', stack: ['three.js', 'anime.js', 'JavaScript'], live: 'https://adelumola.netlify.app', repo: 'https://github.com/Olajide9909/adedayo-portfolio' }
 ];
+
+// "What I do" cards: each opens a folder by key. These two services have no single folder,
+// so their evidence is collected from the folders above (edit the items there).
+(() => {
+  const P = window.PORTFOLIO, F = k => P.folders.find(f => f.key === k);
+  const pick = (k, re) => F(k).items.filter(x => re.test(x.src || x.href));
+  P.evidence = [
+    { key: 'ads', title: 'Paid Ads', tag: 'Meta · TikTok · YouTube · X', color: '#ff6a3d',
+      desc: 'Ad planning, creative and certification: a monthly Meta ads budget plan for CitiBIM trainings, an AI ad sample and the HubSpot Digital Advertising certificate.',
+      items: [...pick('proof', /13e70zrVQSVAyg_3NbAeNgUq24Fx7aHVb5DZaRGPLy04/), ...pick('video', /skinpop-ai-ad/), ...pick('certs', /hubspot_digital_advertising/)] },
+    { key: 'trainpm', title: 'Training & Projects', tag: 'Inscribe Hub · Agile · Scrum', color: '#ff3d8b',
+      desc: '40+ people trained in virtual assistance, social media and AI digital skills through Inscribe Hub, and projects run in sprints, including 3 releases of the SLSOM Digital Learning Platform.',
+      items: [...F('train').items, ...F('pm').items] }
+  ];
+})();

@@ -9,7 +9,7 @@
   if (window.Lenis && !small && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const lenis = window.__lenis = new Lenis({ lerp: 0.09 });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
-    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    document.querySelectorAll('a[href^="#"]:not([data-open])').forEach(a => a.addEventListener('click', e => {
       const id = a.getAttribute('href'); if (id.length > 1 && $(id)) { e.preventDefault(); const pane = a.dataset.tab || ($(id).closest('.pane') && $(id).closest('.pane').dataset.pane); if (pane) { showTab(pane); lenis.scrollTo('#desk', { offset: -70 }); } else lenis.scrollTo(id, { offset: -60 }); }
     }));
   }
@@ -76,7 +76,9 @@
 
   // Modal
   const modal = $('#modal'), body = $('#modal-body');
+  let opener = null;
   function openFolder(f) {
+    opener = document.activeElement;
     $('#modal-tag').textContent = f.tag; $('#modal-title').textContent = f.title; $('#modal-desc').textContent = f.desc;
     modal.style.setProperty('--c', f.color);
     body.innerHTML = f.items.map(x => x.type === 'video'
@@ -95,8 +97,8 @@
     body.querySelectorAll('.g-item').forEach((g, i) => g.style.setProperty('--i', i));
     $('#close').focus();
   }
-  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openFolder(D.folders.find(f => f.key === a.dataset.open)); }));
-  function close() { body.querySelectorAll('video').forEach(v => v.pause()); modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); body.innerHTML = ''; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openFolder([...D.folders, ...D.evidence].find(f => f.key === a.dataset.open)); }));
+  function close() { if (!modal.classList.contains('open')) return; body.querySelectorAll('video').forEach(v => v.pause()); modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); body.innerHTML = ''; document.body.style.overflow = ''; opener?.focus({ preventScroll: true }); }
   $('#close').onclick = close; modal.onclick = e => { if (e.target === modal) close(); };
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
